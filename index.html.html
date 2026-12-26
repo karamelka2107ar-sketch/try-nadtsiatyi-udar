@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15131a">
+<title>Тринадцятий удар — різдвяна мафія</title>
+<style>
+:root{--bg:#111017;--panel:#1d1a25;--panel2:#26212f;--gold:#d6b56d;--gold2:#f0dca7;--text:#f7f0e4;--muted:#bdb2a0;--red:#b65b59;--green:#78a88b;--line:#4a4050;--shadow:0 18px 50px #0008}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#47354b 0,#1a1721 42%,#101016 100%);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,input{font:inherit} .wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{text-align:center;padding:16px 8px 24px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:600 11px system-ui,sans-serif}.top h1{font-size:clamp(30px,6vw,52px);line-height:1.02;margin:12px 0;color:var(--gold2);text-shadow:0 3px 22px #d6b56d33}.top p{margin:0;color:var(--muted);font-size:16px}.ornament{color:var(--gold);font-size:22px;margin-top:12px;letter-spacing:.3em}
+.panel{background:linear-gradient(145deg,#26212f,#191720);border:1px solid #66533c;border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:14px 0}.panel h2{color:var(--gold2);font-size:25px;margin:0 0 12px}.panel h3{color:var(--gold2);font-size:19px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.name-field label{display:block;color:var(--gold2);font-size:14px;margin-bottom:6px}.name-field input{width:100%;background:#100e15;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none}.name-field input:focus{border-color:var(--gold)}
+.btn{border:1px solid #a68a54;background:linear-gradient(180deg,#d9bd7c,#b18b4d);color:#211a14;font-weight:700;border-radius:11px;padding:13px 18px;cursor:pointer;box-shadow:0 5px 16px #0004;transition:.15s}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.secondary{background:#2b2633;color:var(--gold2);border-color:#65563e;box-shadow:none}.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);box-shadow:none}.btn.danger{background:linear-gradient(180deg,#bd6b65,#914843);border-color:#a65a55;color:#fff}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hint{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:10px}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font:12px system-ui,sans-serif;color:var(--gold2)}.hidden{display:none!important}
+.role-wrap{max-width:560px;margin:16px auto}.role-card{min-height:320px;border:1px solid var(--gold);border-radius:18px;background:radial-gradient(circle at 50% 0,#4a3944,#201b28 65%,#15121b);padding:28px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 20px 60px #0008;position:relative;overflow:hidden}.role-card:before,.role-card:after{content:'✦';position:absolute;color:#c4a15f88;font-size:45px}.role-card:before{top:12px;left:18px}.role-card:after{bottom:12px;right:18px}.role-icon{font-size:55px;margin-bottom:12px}.role-title{font-size:32px;color:var(--gold2);margin:4px 0 10px}.role-kind{font:700 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:13px}.role-desc{font-size:17px;line-height:1.5;max-width:430px}.role-powers{margin-top:15px;padding-top:13px;border-top:1px solid #76613f;color:#e7d5ad;line-height:1.45}.back-card{font-size:24px;letter-spacing:.14em;color:var(--gold2);line-height:1.5}.progress{height:7px;background:#0e0c12;border-radius:99px;overflow:hidden;margin:14px 0}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#9d7743,#f0dca7);width:0;transition:.2s}.center{text-align:center}.player-name{font-size:22px;color:var(--gold2);margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#201c27;color:var(--muted);cursor:pointer}.tab.active{background:#57432b;color:#fff0c9;border-color:var(--gold)}.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.roster-item{background:#17141d;border:1px solid var(--line);border-radius:12px;padding:12px}.roster-item strong{display:block;color:var(--gold2);margin-bottom:5px}.roster-item small{color:var(--muted);font:12px system-ui,sans-serif}.roster-item.out{opacity:.48;text-decoration:line-through}.roster-item .alive{float:right;color:var(--green);font:11px system-ui,sans-serif}.roster-item.out .alive{color:var(--red)}
+.callout{border-left:3px solid var(--gold);padding:10px 14px;background:#17141d;color:#e8dcc7;line-height:1.55;border-radius:0 8px 8px 0;margin:12px 0}.steps{display:grid;gap:10px}.step{display:flex;gap:12px;align-items:flex-start;background:#17141d;border:1px solid var(--line);padding:12px;border-radius:12px}.step b{color:var(--gold2)}.num{width:28px;height:28px;border-radius:50%;background:#5c472e;color:#fff0c9;display:grid;place-items:center;flex:0 0 auto;font:700 13px system-ui,sans-serif}.select-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:9px 0}.select-row select{background:#100e15;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:210px}.small{font:12px/1.5 system-ui,sans-serif;color:var(--muted)}.footer{text-align:center;color:#8f8476;font:12px system-ui,sans-serif;margin:28px 0 0}
+@media(max-width:600px){.wrap{padding:14px 12px 34px}.panel{padding:17px}.grid,.roster{grid-template-columns:1fr}.role-card{min-height:290px;padding:23px}.role-title{font-size:28px}.actions .btn{flex:1 1 100%}.top p{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Різдвяна детективна гра за мотивами Діккенса і Пратчетта</div>
+  <h1>Тринадцятий удар</h1>
+  <p>Таємниця зниклого Різдва</p>
+  <div class="ornament">✧ ✦ ❄ ✦ ✧</div>
+</header>
+
+<section id="setup" class="panel">
+  <h2>Підготовка до гри</h2>
+  <p class="muted">Введи імена восьми гравців. Потім програма випадково розподілить ролі. Ведуча не бере картку й керує грою окремо.</p>
+  <div id="nameFields" class="grid"></div>
+  <div class="actions"><button class="btn" id="dealBtn">Перемішати й роздати ролі</button><button class="btn secondary" id="resetNames">Очистити імена</button></div>
+  <p class="hint">Порада: для приватності передавай один телефон від гравця до гравця. Кожен відкриває лише свою картку, читає її й натискає «Приховати та передати далі».</p>
+</section>
+
+<section id="reveal" class="panel hidden">
+  <div class="eyebrow center">Таємна роздача ролей</div>
+  <h2 class="center">Передай телефон гравцеві</h2>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p class="center muted" id="progressText"></p>
+  <div class="role-wrap">
+    <div class="role-card" id="roleCard">
+      <div class="role-icon">✉️</div>
+      <div class="back-card">ТАЄМНИЙ<br>РІЗДВЯНИЙ<br>КОНВЕРТ</div>
+      <p class="muted">Натисни кнопку нижче, коли телефон буде тільки в тебе.</p>
+    </div>
+    <div class="center" style="margin-top:12px"><div class="player-name" id="currentPlayer"></div><button class="btn" id="showRoleBtn">Показати мою роль</button><button class="btn secondary hidden" id="nextPlayerBtn">Приховати та передати далі</button></div>
+  </div>
+  <div class="actions"><button class="btn ghost" id="backSetupBtn">Повернутися до підготовки</button></div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="panel">
+    <div class="eyebrow">Гру розпочато</div>
+    <h2>Панель ведучої</h2>
+    <p class="muted">Тут можна переглянути розподіл ролей, порядок нічних дій і відзначати вибулих гравців. Цю панель не показуй учасникам.</p>
+    <div class="tabs"><button class="tab active" data-tab="roles">Ролі</button><button class="tab" data-tab="night">Нічний порядок</button><button class="tab" data-tab="story">Текст ведучої</button><button class="tab" data-tab="rules">Правила</button></div>
+    <div id="tab-roles">
+      <h3>Таємний список ролей</h3>
+      <div id="roster" class="roster"></div>
+      <div class="callout"><b>Перемога добра:</b> обидва змовники вибули.<br><b>Перемога змовників:</b> живих змовників стало не менше, ніж усіх інших живих гравців.</div>
+      <h3 style="margin-top:18px">Облік вибулих</h3>
+      <p class="small">Позначай гравця, який вибув після нічного нападу або денного голосування.</p>
+      <div id="eliminateControls"></div>
+      <div class="actions"><button class="btn secondary" id="checkWinner">Перевірити, чи є переможець</button><button class="btn danger" id="newGame">Почати нову гру</button></div>
+      <p id="winnerMessage" class="callout hidden"></p>
+    </div>
+    <div id="tab-night" class="hidden">
+      <h3>Послідовність нічних дій</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>Змовники прокидаються</b><div class="small">Часничай та Аудитор Реальності впізнають одне одного й без слів обирають одну жертву.</div></div></div>
+        <div class="step"><div class="num">2</div><div><b>Прокидається Сьюзен</b><div class="small">Обирає одного гравця для перевірки. Ведуча жестом показує: змовник чи ні.</div></div></div>
+        <div class="step"><div class="num">3</div><div><b>Прокидається Смерть</b><div class="small">Обирає одного гравця для захисту. Не може захистити себе або ту саму людину дві ночі поспіль.</div></div></div>
+        <div class="step"><div class="num">4</div><div><b>Місто прокидається</b><div class="small">Ведуча оголошує, чи хтось зник, чи сталося різдвяне диво.</div></div></div>
+      </div>
+      <div class="callout"><b>Пам’ятай:</b> якщо Смерть захистила саме ту людину, яку обрали змовники, ніхто не вибуває. Не повідомляй місту, кого саме врятували.</div>
+    </div>
+    <div id="tab-story" class="hidden">
+      <h3>Вступна легенда</h3>
+      <div class="callout">Цієї ночі годинник Анк-Морпорка пробив тринадцять разів. У ту саму мить із Великої книги свят зник запис про Батька Вепра. З дитячих кімнат почали зникати подарунки, люди забували різдвяні традиції, а вулиці поступово втрачали святкове освітлення.<br><br>Хтось викрав Різдвяну іскру — силу, яка підтримує віру людей у дива, добро та казки. За цим стоїть змова. Часничай та його спільник прагнуть стерти з людської пам’яті всі різдвяні історії.<br><br>Серед вас є ті, хто може врятувати свято. У вас є лише кілька ночей, щоб знайти зрадників. Годинник уже почав відлік…</div>
+      <h3 style="margin-top:18px">Початок ночі</h3>
+      <div class="callout">Місто засинає. На вулицях більше немає святкового світла. Десь у темряві чути скрип снігу. Змовники прокидаються…</div>
+      <h3 style="margin-top:18px">Оголошення про вибуття</h3>
+      <div class="callout">Ще одна сторінка Великої книги стала порожньою. Ще один голос більше не почують на різдвяній площі.</div>
+      <h3 style="margin-top:18px">Якщо ніхто не вибув</h3>
+      <div class="callout">Цієї ночі сталося справжнє різдвяне диво. Ніхто не зник.</div>
+      <h3 style="margin-top:18px">Перемога добра</h3>
+      <div class="callout">Годинник пробив дванадцять. Різдвяна іскра повернулася на своє місце. Люди знову згадали про чудеса, а на небі засяяли перші різдвяні зорі. Різдво врятовано!</div>
+      <h3 style="margin-top:18px">Перемога змовників</h3>
+      <div class="callout">Годинник пробив тринадцять. Остання сторінка Великої книги зникла. Більше ніхто не пам’ятає Батька Вепра, ніхто не чекає на подарунки, а різдвяні історії стали лише забутими словами. Реальність перемогла. Різдво більше не існує…</div>
+    </div>
+    <div id="tab-rules" class="hidden">
+      <h3>Короткі правила</h3>
+      <p class="muted">У грі 8 персонажів: 2 змовники, 2 персонажі з особливими здібностями та 4 мирні мешканці.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>Ніч</b><div class="small">Змовники обирають жертву, Сьюзен перевіряє одного гравця, Смерть захищає одного.</div></div></div>
+        <div class="step"><div class="num">2</div><div><b>День</b><div class="small">Ведуча оголошує наслідок ночі. Усі обговорюють підозри.</div></div></div>
+        <div class="step"><div class="num">3</div><div><b>Голосування</b><div class="small">Гравці обирають підозрюваного. Той, хто отримав найбільше голосів, вибуває й відкриває роль.</div></div></div>
+      </div>
+      <p class="small">Гравець, який вибув, більше не бере участі в обговореннях і не розкриває інформацію про інших. За бажанням можна дозволити йому сказати коротке останнє побажання місту, але без підказок про ролі.</p>
+    </div>
+  </div>
+</section>
+<div class="footer">Тринадцятий удар · Таємниця зниклого Різдва · локальна версія для одного пристрою</div>
+</div>
+<script>
+const ROLES = [
+ {name:'Часничай',team:'Змовник · мафія',icon:'🕰️',tone:'evil',desc:'Головний організатор викрадення Різдвяної іскри. Хитрий і непередбачуваний, переконаний, що світові не потрібні казки.',power:'Щоночі разом з Аудитором обирає одного мешканця, якого потрібно викреслити з Великої книги. Вдень удавай звичайного учасника.'},
+ {name:'Аудитор Реальності',team:'Змовник · мафія',icon:'📜',tone:'evil',desc:'Представник тих, хто ненавидить людські вигадки, безлад і надприродне. Допомагає Часничаю здійснити задумане.',power:'Щоночі разом із Часничаєм обирає жертву. Не дай викрити змову.'},
+ {name:'Сьюзен',team:'Захисниця · детектив',icon:'🗝️',tone:'good',desc:'Розумна й спостережлива. Не надто схильна вірити в чудеса, але бачить те, чого не помічають інші.',power:'Щоночі обирає одного учасника для перевірки. Ведуча жестом показує, чи належить він до змовників.'},
+ {name:'Смерть',team:'Захисник',icon:'⌛',tone:'good',desc:'Знає, що кожна історія має свій кінець, але цього разу не дозволить зловмисникам вирішувати, кому зникнути.',power:'Щоночі обирає одного учасника, якого захищає від нападу. Не може захистити себе або ту саму людину дві ночі поспіль.'},
+ {name:'Ебенезер Скрудж',team:'Мирний мешканець',icon:'🪙',tone:'town',desc:'Колись не вірив у Різдво, але після зустрічі з трьома духами зрозумів цінність доброти.',power:'Особливо підозріло ставиться до тих, хто говорить про порядок і гроші. Спеціальної здібності не має.'},
+ {name:'Боб Кретчит',team:'Мирний мешканець',icon:'🕯️',tone:'town',desc:'Добрий, щирий і працьовитий чоловік, який попри всі негаразди не втрачає людяності.',power:'Допоможи містянам знайти викрадачів і повернути родинам справжнє Різдво.'},
+ {name:'Маленький Тім',team:'Мирний мешканець',icon:'⭐',tone:'town',desc:'Символ надії, віри в добро та дитячої безпосередності.',power:'Допоможи мешканцям не втратити віру одне в одного. Спеціальної здібності не має.'},
+ {name:'Батько Вепр',team:'Мирний мешканець',icon:'🎁',tone:'town',desc:'Той, без кого Різдво не може відбутися. Його ім’я намагалися стерти з Великої книги, але він повернувся.',power:'Ти — символ того, заради чого всі борються. Спеціальної здібності не має.'}
+];
+let players=[],assignments=[],revealIndex=0,roleShown=false;
+const $=id=>document.getElementById(id);
+function makeNameFields(){const host=$('nameFields');host.innerHTML='';for(let i=0;i<8;i++){const d=document.createElement('div');d.className='name-field';d.innerHTML=`<label for="p${i}">Гравець ${i+1}</label><input id="p${i}" maxlength="28" autocomplete="off" placeholder="Ім’я гравця ${i+1}" value="Гравець ${i+1}">`;host.appendChild(d)}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startDeal(){const names=[];for(let i=0;i<8;i++){let n=$('p'+i).value.trim()||`Гравець ${i+1}`;names.push(n)}if(new Set(names.map(x=>x.toLocaleLowerCase())).size!==8){alert('Будь ласка, введи різні імена або позначення для всіх восьми гравців.');return}players=shuffle(ROLES.map((r,i)=>({...r,player:names[i],alive:true})));revealIndex=0;roleShown=false;$('setup').classList.add('hidden');$('game').classList.add('hidden');$('reveal').classList.remove('hidden');renderReveal()}
+function renderReveal(){const p=players[revealIndex];$('progressBar').style.width=(revealIndex/8*100)+'%';$('progressText').textContent=`Картка ${revealIndex+1} із 8`; $('currentPlayer').textContent=p.player;$('roleCard').innerHTML=`<div class="role-icon">✉️</div><div class="back-card">ТАЄМНИЙ<br>РІЗДВЯНИЙ<br>КОНВЕРТ</div><p class="muted">Коли телефон буде тільки в тебе, натисни «Показати мою роль».</p>`;$('showRoleBtn').classList.remove('hidden');$('nextPlayerBtn').classList.add('hidden');roleShown=false}
+function showRole(){const p=players[revealIndex];$('roleCard').innerHTML=`<div class="role-icon">${p.icon}</div><div class="role-kind">${p.team}</div><div class="role-title">${p.name}</div><div class="role-desc">${p.desc}</div><div class="role-powers"><b>Твоє завдання</b><br>${p.power}</div>`;$('showRoleBtn').classList.add('hidden');$('nextPlayerBtn').classList.remove('hidden');roleShown=true}
+function nextReveal(){revealIndex++;if(revealIndex>=8){$('reveal').classList.add('hidden');$('game').classList.remove('hidden');renderRoster();}else renderReveal()}
+function renderRoster(){const roster=$('roster');roster.innerHTML='';players.forEach((p,i)=>{const d=document.createElement('div');d.className='roster-item'+(p.alive?'':' out');d.innerHTML=`<span class="alive">${p.alive?'У грі':'Вибув/ла'}</span><strong>${escapeHtml(p.player)}</strong><small>${escapeHtml(p.name)} · ${escapeHtml(p.team)}</small>`;roster.appendChild(d)});const controls=$('eliminateControls');controls.innerHTML='';players.forEach((p,i)=>{const row=document.createElement('div');row.className='select-row';const label=document.createElement('span');label.style.minWidth='145px';label.textContent=p.player;const btn=document.createElement('button');btn.className='btn '+(p.alive?'danger':'secondary');btn.textContent=p.alive?'Позначити як вибулого':'Повернути в гру';btn.onclick=()=>{players[i].alive=!players[i].alive;renderRoster();$('winnerMessage').classList.add('hidden')};row.append(label,btn);controls.appendChild(row)})}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function checkWinner(){const alive=players.filter(p=>p.alive);const evil=alive.filter(p=>p.tone==='evil').length;const good=alive.length-evil;let msg='Гра триває. Змовників серед тих, хто залишився: '+evil+'. Інших гравців: '+good+'.';if(evil===0)msg='🎄 Перемога добра! Обох змовників викрито. Різдвяну іскру врятовано!';else if(evil>=good)msg='🌑 Перемога змовників! Їх не менше, ніж усіх інших живих гравців. Різдво зникає…';$('winnerMessage').textContent=msg;$('winnerMessage').classList.remove('hidden')}
+function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['roles','night','story','rules'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==name))}
+$('dealBtn').addEventListener('click',startDeal);$('resetNames').addEventListener('click',()=>{for(let i=0;i<8;i++)$('p'+i).value=''});$('showRoleBtn').addEventListener('click',showRole);$('nextPlayerBtn').addEventListener('click',nextReveal);$('backSetupBtn').addEventListener('click',()=>{$('reveal').classList.add('hidden');$('setup').classList.remove('hidden')});$('newGame').addEventListener('click',()=>{if(confirm('Почати нову гру? Поточний розподіл ролей буде стерто.')){$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('winnerMessage').classList.add('hidden')}});$('checkWinner').addEventListener('click',checkWinner);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+makeNameFields();
+</script>
+</body>
+</html>
